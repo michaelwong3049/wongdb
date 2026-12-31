@@ -36,7 +36,7 @@ fn main() {
         }
 
         match parse(&line) {
-            Ok(Command::Put { collection, json }) => match db.put(&collection, &json) {
+            Ok(Command::Put { collection, json }) => match db.insert_one(&collection, &json) {
                 Ok(id) => println!("inserted document {id}"),
                 Err(DatabaseError::CollectionNotFound(name)) => {
                     eprintln!("error: collection not found: {name}");
