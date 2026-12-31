@@ -1,0 +1,3 @@
+- implement json parser
+- implement a B+ tree for better reads
+- perhaps implement ObjectId ? 
