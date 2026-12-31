@@ -46,6 +46,7 @@ mod tests {
             parse("put movies {\"title\": \"Alien\"}\n"),
             put("movies", r#"{"title": "Alien"}"#)
         );
+        assert_eq!(parse("put books {}"), put("books", "{}"));
     }
 
     #[test]
