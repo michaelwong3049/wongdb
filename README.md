@@ -10,12 +10,10 @@ You store JSON objects in named collections, with no schema to define up front. 
 cargo run
 ```
 
-This runs a short demo that inserts one document:
+This starts a prompt with one empty collection, `movies`. Add a JSON object to it with `put <collection> <json>`:
 
-```rust
-let mut db = Database::new("movies");
-db.insert_collection(Collection::new("movies"));
-
-let coll = db.get_collection("movies").expect("collection should exist");
-coll.insert_document(r#"{ "spiderman": 1 }"#).expect("document should be valid JSON");
 ```
+> put movies {"title": "Spider Man"}
+```
+
+Press Ctrl-D to quit. Nothing is saved when the program exits.
