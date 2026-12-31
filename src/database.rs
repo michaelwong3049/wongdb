@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::collection::{Collection};
+use crate::collection::{Collection, CollectionError};
 
 pub struct Database {
     database_name: String,
@@ -9,7 +9,8 @@ pub struct Database {
 
 #[derive(Debug)]
 pub enum DatabaseError {
-    CollectionNotFound(String)
+    CollectionNotFound(String),
+    InsertFailed(CollectionError),
 }
 
 impl Database {
@@ -29,6 +30,26 @@ impl Database {
             Some(coll) => Ok(coll),
             None => Err(DatabaseError::CollectionNotFound(collection_name.to_string()))
         }
+    }
+
+    pub fn put(&mut self, collection_name: &str, json: &str) -> Result<u64, DatabaseError> {
+        let coll = self.get_collection(collection_name)?;
+        coll.insert_document(json).map_err(DatabaseError::InsertFailed)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn put_needs_an_existing_collection_and_valid_json() {
+        let mut db = Database::new("test");
+        db.insert_collection(Collection::new("movies"));
+
+        assert!(db.put("movies", "{}").is_ok());
+        assert!(matches!(db.put("books", "{}"), Err(DatabaseError::CollectionNotFound(_))));
+        assert!(matches!(db.put("movies", "{"), Err(DatabaseError::InsertFailed(_))));
     }
 }
 
