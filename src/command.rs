@@ -63,10 +63,9 @@ mod tests {
 
     #[test]
     fn rejects_unknown_command() {
-        assert_eq!(
-            parse("fetch movies 1"),
-            Err(ParseError::UnknownCommand("fetch".to_string()))
-        );
+        for (line, name) in [("get", "get"), ("get movies", "get"), ("fetch movies 1", "fetch")] {
+            assert_eq!(parse(line), Err(ParseError::UnknownCommand(name.to_string())));
+        }
     }
 
     #[test]
