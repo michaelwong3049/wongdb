@@ -25,9 +25,8 @@ fn main() {
 
         let mut line = String::new();
         match io::stdin().read_line(&mut line) {
-            Ok(0) => break, // end of input (Ctrl-D)
+            Ok(0) => break,
             Ok(_) => {}
-            // The input was bad, not stdin itself, so this must not panic.
             Err(e) if e.kind() == io::ErrorKind::InvalidData => {
                 eprintln!("error: input is not valid UTF-8");
                 continue;
@@ -45,10 +44,9 @@ fn main() {
                     DocumentError::ParsingError(message),
                 ))) => eprintln!("{message}"),
             },
-            Err(ParseError::Empty) => {}
             Err(ParseError::UnknownCommand(name)) => eprintln!("error: unknown command: {name}"),
             Err(ParseError::MissingArgument(name)) => eprintln!("error: missing argument: {name}"),
-            Err(ParseError::ExtraSpace) => eprintln!("error: use one space after the command"),
+            Err(ParseError::Empty) => {}
         }
     }
 }

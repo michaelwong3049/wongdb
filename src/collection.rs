@@ -10,7 +10,7 @@ pub struct Collection {
 
 #[derive(Debug)]
 pub enum CollectionError {
-    InvalidDocument(DocumentError) // TODO: serde_json::Error?
+    InvalidDocument(DocumentError)
 }
 
 impl Collection {
